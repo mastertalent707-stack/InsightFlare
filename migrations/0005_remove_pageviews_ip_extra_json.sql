@@ -1,7 +1,3 @@
-PRAGMA foreign_keys = OFF;
-
-BEGIN TRANSACTION;
-
 DROP TABLE IF EXISTS pageviews_new;
 
 CREATE TABLE pageviews_new (
@@ -40,9 +36,6 @@ CREATE TABLE pageviews_new (
   timezone TEXT,
   colo TEXT,
   as_organization TEXT,
-  bot_score REAL,
-  bot_verified INTEGER NOT NULL DEFAULT 0,
-  bot_security_json TEXT,
   ua_raw TEXT,
   browser TEXT,
   browser_version TEXT,
@@ -91,9 +84,6 @@ INSERT INTO pageviews_new (
   timezone,
   colo,
   as_organization,
-  bot_score,
-  bot_verified,
-  bot_security_json,
   ua_raw,
   browser,
   browser_version,
@@ -141,9 +131,6 @@ SELECT
   timezone,
   colo,
   as_organization,
-  bot_score,
-  bot_verified,
-  bot_security_json,
   ua_raw,
   browser,
   browser_version,
@@ -165,7 +152,3 @@ CREATE INDEX IF NOT EXISTS idx_pageviews_site_visitor_event_at ON pageviews(site
 CREATE INDEX IF NOT EXISTS idx_pageviews_site_path_event_at ON pageviews(site_id, pathname, event_at);
 CREATE INDEX IF NOT EXISTS idx_pageviews_event_at ON pageviews(event_at);
 CREATE INDEX IF NOT EXISTS idx_pageviews_hour_bucket ON pageviews(hour_bucket);
-
-COMMIT;
-
-PRAGMA foreign_keys = ON;
