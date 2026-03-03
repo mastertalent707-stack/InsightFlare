@@ -1,5 +1,5 @@
 import { headers } from "next/headers";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { DashboardShell } from "@/components/dashboard/dashboard-shell";
 import { TeamManagementClient } from "@/components/dashboard/team-management-client";
 import { getDashboardProfile } from "@/lib/dashboard/server";
@@ -23,19 +23,16 @@ function pickFirst(value: string | string[] | undefined): string | undefined {
   return undefined;
 }
 
-function resolveTeamTab(value: string | string[] | undefined): "sites" | "settings" | "members" {
-  const first = pickFirst(value);
-  if (!first) return "sites";
-  if (first === "sites" || first === "settings" || first === "members") return first;
-  return "sites";
-}
-
 export default async function TeamRootPage({ params, searchParams }: TeamRootPageProps) {
   const { locale, teamSlug } = await params;
   const query = await searchParams;
   const resolvedLocale = resolveLocale(locale);
   const messages = getMessages(resolvedLocale);
-  const activeTab = resolveTeamTab(query.tab);
+  const legacyTab = pickFirst(query.tab);
+
+  if (legacyTab === "settings" || legacyTab === "members") {
+    redirect(`/${resolvedLocale}/app/${teamSlug}/${legacyTab}`);
+  }
 
   const profile = await getDashboardProfile();
   if (!profile) {
@@ -66,14 +63,14 @@ export default async function TeamRootPage({ params, searchParams }: TeamRootPag
       activeTeamSlug={activeTeam.slug}
       sites={[]}
       teamSections={teamSections}
-      activeTeamSectionKey={activeTab}
+      activeTeamSectionKey="sites"
       managementSections={managementSections}
     >
       <TeamManagementClient
         locale={resolvedLocale}
         messages={messages}
         activeTeam={activeTeam}
-        activeTab={activeTab}
+        activeTab="sites"
       />
     </DashboardShell>
   );
