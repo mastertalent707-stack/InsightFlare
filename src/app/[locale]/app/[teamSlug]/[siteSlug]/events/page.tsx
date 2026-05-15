@@ -33,6 +33,7 @@ export default async function EventsPage({ params }: EventsPageProps) {
       locale={resolvedLocale}
       messages={messages}
       siteId={context.activeSite.id}
+      siteDomain={context.activeSite.domain}
       pathname={pathname}
     />
   );
