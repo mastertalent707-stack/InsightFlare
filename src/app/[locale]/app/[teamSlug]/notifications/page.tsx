@@ -1,8 +1,6 @@
 import { notFound } from "next/navigation";
-import { RiNotification3Line } from "@remixicon/react";
 
-import { PageHeading } from "@/components/dashboard/page-heading";
-import { Card, CardContent } from "@/components/ui/card";
+import { TeamNotificationsClient } from "@/components/dashboard/team-notifications-client";
 import { canManageTeam } from "@/lib/dashboard/permissions";
 import { getDashboardTeamContext } from "@/lib/dashboard/server";
 import { resolveLocale } from "@/lib/i18n/config";
@@ -40,17 +38,12 @@ export default async function TeamNotificationsPage({
     notFound();
   }
 
-  const copy = messages.teamManagement.notifications;
-
   return (
-    <div className="space-y-4">
-      <PageHeading title={copy.title} subtitle={copy.subtitle} />
-      <Card>
-        <CardContent className="flex flex-col items-center gap-3 py-12 text-center text-sm text-muted-foreground">
-          <RiNotification3Line className="size-8 text-muted-foreground/70" />
-          <p>{copy.empty}</p>
-        </CardContent>
-      </Card>
-    </div>
+    <TeamNotificationsClient
+      locale={resolvedLocale}
+      messages={messages}
+      teamId={context.activeTeam.id}
+      currentUserId={context.user.id}
+    />
   );
 }
