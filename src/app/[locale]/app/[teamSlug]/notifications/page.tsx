@@ -43,6 +43,7 @@ export default async function TeamNotificationsPage({
       locale={resolvedLocale}
       messages={messages}
       teamId={context.activeTeam.id}
+      teamSlug={teamSlug}
       currentUserId={context.user.id}
     />
   );
